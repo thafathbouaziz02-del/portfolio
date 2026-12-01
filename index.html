@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thafath Bouaziz | Portfolio BTS SIO SISR</title>
+  <meta name="description" content="Portfolio de Thafath Bouaziz, étudiant en BTS SIO option SISR. Infrastructures systèmes et réseaux, Active Directory, cloud privé, veille technologique.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c6bff'/%3E%3Cstop offset='1' stop-color='%23ff5d73'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial' font-size='22' font-weight='700' fill='white'%3ETB%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --sidebar: #1c1e29;
+      --sidebar-2: #171924;
+      --bg: #14151d;
+      --bg-2: #1a1c27;
+      --card: rgba(32, 34, 48, 0.86);
+      --card-border: rgba(255, 255, 255, 0.06);
+      --text: #f5f6fb;
+      --muted: #b4b8c9;
+      --soft: #8e93a8;
+      --coral: #ff5c6c;
+      --coral-2: #ff7d8a;
+      --nav: #a14355;
+      --lav: #c4b5fd;
+      --lav-2: #a78bfa;
+      --line: rgba(255, 255, 255, 0.08);
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+      --sidebar-w: 280px;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Poppins", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+    button, input, textarea { font-family: inherit; }
+    a { color: inherit; }
+
+    .app {
+      display: flex;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      flex: 0 0 var(--sidebar-w);
+      background: linear-gradient(180deg, var(--sidebar) 0%, var(--sidebar-2) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 18px 18px;
+      position: relative;
+      z-index: 20;
+      border-right: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .avatar {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #6d7bff 0%, #8b6cff 42%, #c86bff 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 30px rgba(120, 90, 255, 0.35), inset 0 0 0 4px rgba(255, 255, 255, 0.08);
+    }
+    .avatar svg { width: 62px; height: 62px; }
+
+    .side-name {
+      margin-top: 18px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+      margin: 18px 0 26px;
+    }
+    .socials a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ff7382, #ff4d61);
+      display: grid;
+      place-items: center;
+      color: white;
+      box-shadow: 0 8px 16px rgba(255, 77, 97, 0.28);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .socials a:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .socials svg { width: 16px; height: 16px; }
+
+    .nav {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .nav button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #d5d8e4;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .nav button svg { width: 18px; height: 18px; flex: 0 0 18px; opacity: 0.9; }
+    .nav button:hover { background: rgba(255, 255, 255, 0.04); color: white; }
+    .nav button.is-active {
+      background: linear-gradient(90deg, #b24b5c, #8d3a4b);
+      color: white;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+    .nav button:focus-visible,
+    .btn:focus-visible,
+    .socials a:focus-visible,
+    .text-link:focus-visible {
+      outline: 2px solid var(--lav);
+      outline-offset: 2px;
+    }
+
+    .copy {
+      width: 100%;
+      margin-top: 16px;
+      background: linear-gradient(90deg, #ff6a78, #ff5366);
+      color: white;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      padding: 11px 10px;
+      border-radius: 10px;
+      border: 0;
+      cursor: pointer;
+    }
+    .copy:hover { filter: brightness(1.05); }
+
+    .main {
+      flex: 1;
+      position: relative;
+      overflow: auto;
+      background:
+        radial-gradient(900px 520px at 18% -8%, rgba(255, 112, 146, 0.42), transparent 58%),
+        radial-gradient(700px 480px at 42% 8%, rgba(150, 120, 255, 0.28), transparent 60%),
+        linear-gradient(180deg, #1a1522 0%, var(--bg) 42%, #12131a 100%);
+      scroll-behavior: smooth;
+    }
+    .main::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 5px;
+      height: 100vh;
+      background: linear-gradient(180deg, #ff8b98, #ff4f66 40%, #ff6d7c);
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .section { display: none; padding: 72px 78px 80px; animation: rise 0.35s ease; }
+    .section.is-active { display: block; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .hero { max-width: 860px; }
+    .hero h1 {
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+    }
+    .welcome {
+      margin-top: 16px;
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      font-weight: 500;
+      color: #e6e7ee;
+    }
+    .welcome span { color: var(--coral); font-weight: 700; }
+    .hero h2 {
+      margin-top: 54px;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .coral { color: #ff7b88; }
+    .lav { color: #c4b6ff; }
+    .lead {
+      margin-top: 26px;
+      max-width: 740px;
+      color: #d5d8e6;
+      font-size: 16px;
+      line-height: 1.75;
+      font-weight: 400;
+    }
+    .lead strong { color: white; font-weight: 700; }
+    .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 34px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease, background 0.18s ease;
+    }
+    .btn svg { width: 18px; height: 18px; }
+    .btn-fill {
+      background: linear-gradient(180deg, #ff7383, #ff4e64);
+      color: white;
+      box-shadow: 0 10px 24px rgba(255, 78, 100, 0.28);
+    }
+    .btn-line {
+      background: transparent;
+      color: white;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+
+    .page-kicker {
+      color: var(--coral-2);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .page-title {
+      margin: 8px 0 14px;
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .page-intro {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+    .page-intro strong { color: white; }
+
+    .grid-3, .grid-2 { display: grid; gap: 18px; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 22px 22px 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .card h3 { font-size: 18px; margin: 10px 0 8px; }
+    .card p, .card li { color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+    .icon-blob {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(255, 92, 108, 0.2), rgba(167, 139, 250, 0.18));
+      color: #ffd0d6;
+    }
+    .icon-blob svg { width: 22px; height: 22px; }
+
+    .stat-value { font-size: 20px; font-weight: 700; margin-top: 12px; }
+    .stat-label { color: var(--soft); font-size: 13px; margin-top: 4px; line-height: 1.5; }
+
+    .timeline { display: flex; flex-direction: column; gap: 16px; max-width: 860px; }
+    .time-card {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 18px;
+      padding: 22px 24px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      position: relative;
+    }
+    .time-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 4px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--coral), var(--lav-2));
+    }
+    .when {
+      color: var(--coral-2);
+      font-size: 13px;
+      font-weight: 600;
+      padding-left: 10px;
+      padding-top: 4px;
+    }
+    .time-card h3 { font-size: 18px; margin-bottom: 6px; }
+    .time-card .where { color: var(--lav); font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 92, 108, 0.14);
+      color: #ffc1c8;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge.soft {
+      background: rgba(167, 139, 250, 0.16);
+      color: #ddd4ff;
+    }
+
+    .skill-block h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+    .skill-block ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .skill-block li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      margin-top: 7px;
+      border-radius: 50%;
+      background: var(--coral);
+      flex: 0 0 8px;
+      box-shadow: 0 0 0 4px rgba(255, 92, 108, 0.12);
+    }
+
+    .project { overflow: hidden; }
+    .project-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .num {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--coral-2);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag {
+      font-size: 12px;
+      color: #efeaff;
+      background: rgba(167, 139, 250, 0.14);
+      border: 1px solid rgba(167, 139, 250, 0.18);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .more {
+      margin-top: 16px;
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .more:hover { border-color: var(--coral); color: white; }
+    .details { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .project.is-open .details { display: block; }
+    .details h4 { font-size: 14px; margin: 14px 0 8px; }
+    .details ol, .details ul { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; }
+    .details code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12.5px;
+      color: #ffd0d6;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+    .callout {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 92, 108, 0.1);
+      border: 1px solid rgba(255, 92, 108, 0.2);
+      color: #f3d5da;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .question {
+      font-size: clamp(20px, 2.4vw, 28px);
+      font-weight: 650;
+      line-height: 1.4;
+      max-width: 820px;
+      margin-bottom: 22px;
+    }
+    .sources { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .sources a {
+      text-decoration: none;
+      color: white;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .sources a:hover { border-color: var(--lav-2); }
+
+    .contact-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 18px; align-items: start; }
+    .info-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .info-row:last-child { border-bottom: 0; }
+    .info-row span { display: block; color: var(--soft); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .info-row strong { font-weight: 600; font-size: 15px; }
+    .info-row a { color: var(--lav); text-decoration: none; }
+    form { display: flex; flex-direction: column; gap: 12px; }
+    label { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+    input, textarea {
+      background: rgba(10, 11, 18, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: white;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: rgba(255, 92, 108, 0.7); }
+    textarea { min-height: 130px; resize: vertical; }
+    .form-note { min-height: 1.2em; font-size: 13px; color: var(--lav); }
+    .legal {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .text-link {
+      display: inline-flex;
+      margin-top: 18px;
+      color: var(--lav);
+      background: none;
+      border: 0;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 0;
+    }
+
+    .menu-btn {
+      display: none;
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 40;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 0;
+      background: #ff5c6c;
+      color: white;
+      cursor: pointer;
+    }
+    .backdrop {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .grid-3, .contact-layout { grid-template-columns: 1fr; }
+      .section { padding: 78px 28px 48px; }
+      .time-card { grid-template-columns: 1fr; gap: 6px; }
+    }
+    @media (max-width: 860px) {
+      body { overflow: auto; }
+      .app { display: block; min-height: 100vh; }
+      .menu-btn { display: grid; place-items: center; }
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        height: 100vh;
+        transform: translateX(-105%);
+        transition: transform 0.25s ease;
+        box-shadow: var(--shadow);
+      }
+      .sidebar.is-open { transform: none; }
+      .backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 15;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+      }
+      .backdrop.is-open { opacity: 1; pointer-events: auto; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .main { min-height: 100vh; }
+      .main::after { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .section { animation: none; }
+      .sidebar { transition: none; }
+    }
+  </style>
+</head>
+<body data-email="" data-linkedin="">
+  <button class="menu-btn" id="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="24" r="10" fill="white"/>
+          <path d="M14 52c2.8-10 10-15 18-15s15.2 5 18 15" fill="white"/>
+        </svg>
+      </div>
+      <p class="side-name">THAFATH<br>BOUAZIZ</p>
+      <div class="socials">
+        <a id="link-linkedin" href="#contact" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.7 3.3A1.8 1.8 0 1 0 4.7 7a1.8 1.8 0 0 0 0-3.7ZM3.2 8.6H6.2V20.5H3.2V8.6ZM9.1 8.6h2.9v1.6h.1c.4-.8 1.4-1.7 3-1.7 3.2 0 3.8 2.1 3.8 4.8v7.2h-3V14c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5v6.6H9.1V8.6Z"/></svg>
+        </a>
+        <a id="link-mail" href="#contact" aria-label="E-mail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </a>
+        <a href="cv.pdf" aria-label="Voir mon CV">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+        </a>
+      </div>
+
+      <nav class="nav" aria-label="Sections du portfolio">
+        <button type="button" data-target="accueil" class="is-active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z"/></svg>
+          Accueil
+        </button>
+        <button type="button" data-target="apropos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.2"/><path d="M5 19c1.4-3.2 3.8-4.8 7-4.8s5.6 1.6 7 4.8"/></svg>
+          À propos
+        </button>
+        <button type="button" data-target="parcours">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h11M8 12h11M8 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg>
+          Parcours
+        </button>
+        <button type="button" data-target="competences">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>
+          Compétences
+        </button>
+        <button type="button" data-target="projets">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5v-10Z"/></svg>
+          Projets
+        </button>
+        <button type="button" data-target="veille">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          Veille
+        </button>
+        <button type="button" data-target="contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          Contact
+        </button>
+      </nav>
+
+      <button type="button" class="copy" data-target="mentions">Copyright 2026 © Thafath Bouaziz</button>
+    </aside>
+
+    <main class="main" id="main">
+      <section class="section is-active" id="accueil">
+        <div class="hero">
+          <h1>THAFATH BOUAZIZ</h1>
+          <p class="welcome">BIENVENUE <span>SUR</span> MON PORTFOLIO</p>
+          <h2>
+            Technicien <span class="coral">Systèmes &amp; Réseaux</span><br>
+            Passionné par les<br>
+            <span class="lav">Infrastructures</span>
+          </h2>
+          <p class="lead">
+            Étudiant en <strong>BTS SIO (Services Informatiques aux Organisations)</strong> option <strong>SISR (Solutions d'Infrastructure, Systèmes et Réseaux)</strong>,
+            je conçois, déploie et sécurise des infrastructures : Active Directory, VLAN, VPN, serveurs Windows et Linux, cloud privé.
+            En alternance, j'aime comprendre comment chaque brique d'un système fonctionne pour construire des solutions fiables, documentées et sécurisées.
+          </p>
+          <div class="actions">
+            <a class="btn btn-fill" href="cv.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><path d="M5 19h14"/></svg>
+              Télécharger mon CV
+            </a>
+            <button class="btn btn-line" type="button" data-target="projets">
+              Voir mes réalisations
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="apropos">
+        <p class="page-kicker">À propos</p>
+        <h2 class="page-title">Comprendre chaque brique du système</h2>
+        <p class="page-intro">
+          Je me forme aux infrastructures systèmes et réseaux, en cours et en alternance.
+          Mon objectif est de déployer des services que l'on peut expliquer, documenter et sécuriser :
+          un annuaire, un réseau segmenté, un accès distant, un cloud privé.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-blob">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="m6 12.5 6 3 6-3"/><path d="M6 16.5 12 19.5 18 16.5"/></svg>
+            </div>
+            <h3>Formation</h3>
+            <p>BTS SIO option SISR à IGF APEP SUP. La formation couvre l'administration des systèmes, des réseaux et de la sécurité.</p>
+          </article>
+          <article class="card">
+            <div class="icon-blob">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+            </div>
+            <h3>Alternance</h3>
+            <p>Technicien support systèmes et réseaux : support aux utilisateurs et exploitation du parc informatique.</p>
+          </article>
+          <article class="card">
+            <div class="icon-blob">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>
+            </div>
+            <h3>Localisation</h3>
+            <p>Val-de-Marne (94), Île-de-France. Ouvert à une alternance ou à une poursuite d'études.</p>
+          </article>
+        </div>
+        <p class="page-intro" style="margin-top:28px;margin-bottom:0;">
+          Les réalisations présentées viennent d'environnements de test et de formation :
+          un cloud privé Nextcloud, un domaine Active Directory et le pilotage d'un projet avec Kanboard et GLPI.
+        </p>
+        <button class="text-link" type="button" data-target="parcours">Voir le parcours →</button>
+      </section>
+
+      <section class="section" id="parcours">
+        <p class="page-kicker">Parcours</p>
+        <h2 class="page-title">Formation et alternance</h2>
+        <p class="page-intro">Le socle du BTS SIO option SISR, mis en pratique sur le terrain avec le support et l'exploitation d'un parc.</p>
+        <div class="timeline">
+          <article class="time-card">
+            <p class="when">En cours</p>
+            <div>
+              <h3>BTS Services Informatiques aux Organisations</h3>
+              <p class="where">Option SISR · IGF APEP SUP</p>
+              <p>Solutions d'Infrastructure, Systèmes et Réseaux : administration Windows et Linux, services réseau, virtualisation et sécurité des accès.</p>
+              <span class="badge">Formation en cours</span>
+            </div>
+          </article>
+          <article class="time-card">
+            <p class="when">En cours</p>
+            <div>
+              <h3>Technicien support systèmes et réseaux</h3>
+              <p class="where">Alternance</p>
+              <p>Support aux utilisateurs et exploitation du parc informatique. Le détail des dates pourra être ajouté dès qu'il est fixé.</p>
+              <span class="badge soft">Alternance en cours</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="competences">
+        <p class="page-kicker">Compétences</p>
+        <h2 class="page-title">Systèmes, réseaux, outils</h2>
+        <p class="page-intro">Les briques que j'installe, configure et documente pendant la formation et les travaux pratiques.</p>
+        <div class="grid-2">
+          <article class="card skill-block">
+            <h3><span class="dot"></span> Systèmes</h3>
+            <ul>
+              <li><span class="dot"></span><span><strong style="color:white">Windows Server</strong> — installation, administration, rôles et services.</span></li>
+              <li><span class="dot"></span><span><strong style="color:white">Linux Server (Ubuntu)</strong> — installation, configuration, administration en ligne de commande.</span></li>
+              <li><span class="dot"></span><span><strong style="color:white">Active Directory</strong> — domaine, unités d'organisation, utilisateurs, groupes, stratégies de groupe.</span></li>
+              <li><span class="dot"></span><span><strong style="color:white">Virtualisation</strong> — VirtualBox et Proxmox : machines virtuelles, instantanés, stockage.</span></li>
+            </ul>
+          </article>
+          <article class="card skill-block">
+            <h3><span class="dot"></span> Réseaux</h3>
+            <ul>
+              <li><span class="dot"></span><span><strong style="color:white">VLAN</strong> — segmentation d'un réseau, isolation des flux.</span></li>
+              <li><span class="dot"></span><span><strong style="color:white">VPN</strong> — OpenVPN et WireGuard, accès distant sécurisé.</span></li>
+              <li><span class="dot"></span><span><strong style="color:white">DHCP / DNS</strong> — adressage automatique et résolution de noms.</span></li>
+            </ul>
+          </article>
+          <article class="card skill-block">
+            <h3><span class="dot"></span> Outils</h3>
+            <ul>
+              <li><span class="dot"></span><span><strong style="color:white">GLPI</strong> — gestion de parc et de tickets (helpdesk).</span></li>
+              <li><span class="dot"></span><span><strong style="color:white">Cisco Packet Tracer</strong> — simulation et conception de réseaux.</span></li>
+              <li><span class="dot"></span><span><strong style="color:white">Kanboard</strong> — pilotage de projet.</span></li>
+            </ul>
+          </article>
+          <article class="card skill-block">
+            <h3><span class="dot"></span> Programmation</h3>
+            <ul>
+              <li><span class="dot"></span><span><strong style="color:white">Python</strong> — scripts d'automatisation et d'administration.</span></li>
+            </ul>
+            <p style="margin-top:14px;">J'utilise le script pour répéter une tâche d'administration de façon fiable, plutôt que de la refaire à la main.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="projets">
+        <p class="page-kicker">Réalisations</p>
+        <h2 class="page-title">Projets de formation</h2>
+        <p class="page-intro">Trois réalisations menées dans des environnements de test : un service Linux, un annuaire Active Directory et un suivi de projet.</p>
+        <div class="grid-2">
+          <article class="card project" id="projet-nextcloud">
+            <div class="project-top">
+              <p class="num">01</p>
+              <span class="badge soft">Réalisé</span>
+            </div>
+            <h3>Cloud privé Nextcloud</h3>
+            <p>Stockage et partage de fichiers pour l'entreprise fictive CLOUDIA SERVICES, installé dans VirtualBox sur Ubuntu 24.04 avec Apache, PHP et MariaDB.</p>
+            <div class="tags">
+              <span class="tag">Ubuntu 24.04</span>
+              <span class="tag">Apache</span>
+              <span class="tag">MariaDB</span>
+              <span class="tag">HTTPS</span>
+            </div>
+            <button class="more" type="button" aria-expanded="false">Voir le détail</button>
+            <div class="details">
+              <h4>Étapes</h4>
+              <ol>
+                <li>Machine virtuelle Ubuntu Server 24.04 : 4 Go de RAM, 2 CPU, disque système de 25 Go et disque de données de 20 Go.</li>
+                <li>Disque de données monté en permanence sur <code>/mnt/nextcloud-data</code> via <code>/etc/fstab</code>.</li>
+                <li>Installation de la pile web Apache, PHP et MariaDB.</li>
+                <li>Création de la base <code>nextcloud</code> et d'un utilisateur dédié.</li>
+                <li>Installation dans <code>/var/www/nextcloud</code>, données sur le disque dédié, finalisation par l'assistant web.</li>
+                <li>Certificat auto-signé OpenSSL et redirection du port 80 vers le port 443.</li>
+                <li>Instantané VirtualBox avant chaque modification importante.</li>
+              </ol>
+              <div class="callout">
+                <strong>Difficulté.</strong> Après un changement d'adresse IP de la VM, la nouvelle adresse a été ajoutée dans <code>trusted_domains</code> de Nextcloud.
+              </div>
+              <h4>Compétences mobilisées</h4>
+              <p>Installer et configurer un service sous Linux, sécuriser les échanges en HTTPS, documenter une réalisation.</p>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="project-top">
+              <p class="num">02</p>
+              <span class="badge">En cours</span>
+            </div>
+            <h3>Active Directory pour un lycée</h3>
+            <p>Déploiement d'un domaine <code>saint-exupery.lab</code> pour le lycée Antoine de Saint-Exupéry, sur le VLAN 113 (10.2.3.0/24), dans l'environnement Proxmox de la formation.</p>
+            <div class="tags">
+              <span class="tag">Windows Server</span>
+              <span class="tag">AD DS</span>
+              <span class="tag">GPO</span>
+              <span class="tag">VLAN 113</span>
+            </div>
+            <button class="more" type="button" aria-expanded="false">Voir le détail</button>
+            <div class="details">
+              <p>Le déroulé est posé. Le compte-rendu sera complété une fois le projet réalisé.</p>
+              <h4>Étapes prévues</h4>
+              <ol>
+                <li>Installation de Windows Server et adresse IP fixe.</li>
+                <li>Promotion en contrôleur de domaine.</li>
+                <li>DNS et DHCP.</li>
+                <li>Unités d'organisation, utilisateurs et groupes.</li>
+                <li>Stratégies de groupe (GPO).</li>
+                <li>Jonction d'un poste client.</li>
+              </ol>
+              <h4>Compétences visées</h4>
+              <p>Administrer un annuaire, segmenter un réseau avec des VLAN, appliquer une politique de sécurité par GPO.</p>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="project-top">
+              <p class="num">03</p>
+              <span class="badge soft">TP SISR2</span>
+            </div>
+            <h3>Kanboard et GLPI</h3>
+            <p>Pilotage d'un projet avec Kanboard (tâches, avancement, échéances) et suivi des tickets avec GLPI, sur une VM Ubuntu.</p>
+            <div class="tags">
+              <span class="tag">Kanboard</span>
+              <span class="tag">GLPI</span>
+              <span class="tag">Ubuntu</span>
+            </div>
+            <button class="more" type="button" aria-expanded="false">Voir le détail</button>
+            <div class="details">
+              <h4>Compétences mobilisées</h4>
+              <p>Organiser un projet, suivre des incidents dans un outil de ticketing.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="veille">
+        <p class="page-kicker">Veille technologique</p>
+        <h2 class="page-title">Cloud privé et souveraineté des données</h2>
+        <p class="question">Pourquoi une organisation choisit-elle d'héberger elle-même ses données avec une solution comme Nextcloud plutôt que d'utiliser un cloud public ?</p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>RGPD</h3>
+            <p>Obligations sur le traitement et la localisation des données personnelles.</p>
+          </article>
+          <article class="card">
+            <h3>Souveraineté</h3>
+            <p>Le Cloud Act américain permet à certaines autorités d'exiger l'accès à des données détenues par des entreprises américaines, même hébergées en Europe.</p>
+          </article>
+          <article class="card">
+            <h3>Maîtrise et charge</h3>
+            <p>L'auto-hébergement donne le contrôle des données, mais impose de gérer soi-même sauvegarde, mises à jour et sécurité.</p>
+          </article>
+        </div>
+        <article class="card" style="margin-top:18px;max-width:860px;">
+          <h3>Lien avec ma réalisation</h3>
+          <p>Mon cloud privé Nextcloud applique ce principe : les données sont sur un serveur que je maîtrise, et les échanges sont chiffrés en HTTPS.</p>
+          <h3 style="margin-top:18px;">Sources suivies</h3>
+          <div class="sources">
+            <a href="https://nextcloud.com/blog/" target="_blank" rel="noopener noreferrer">Blog Nextcloud</a>
+            <a href="https://www.ssi.gouv.fr/" target="_blank" rel="noopener noreferrer">ANSSI</a>
+            <a href="https://www.cnil.fr/" target="_blank" rel="noopener noreferrer">CNIL</a>
+            <a href="https://www.lemagit.fr/" target="_blank" rel="noopener noreferrer">LeMagIT</a>
+            <a href="https://www.zataz.com/" target="_blank" rel="noopener noreferrer">ZATAZ</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="contact">
+        <p class="page-kicker">Contact</p>
+        <h2 class="page-title">Travaillons ensemble</h2>
+        <p class="page-intro">Un projet, une question, une opportunité d'alternance ou de poursuite d'études ? N'hésite pas à me contacter.</p>
+        <div class="contact-layout">
+          <article class="card">
+            <div class="info-row">
+              <div class="icon-blob">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+              </div>
+              <div>
+                <span>E-mail</span>
+                <strong id="email-label">thafathbouaziz02@gmail.com</strong>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="icon-blob">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.7 3.3A1.8 1.8 0 1 0 4.7 7a1.8 1.8 0 0 0 0-3.7ZM3.2 8.6H6.2V20.5H3.2V8.6ZM9.1 8.6h2.9v1.6h.1c.4-.8 1.4-1.7 3-1.7 3.2 0 3.8 2.1 3.8 4.8v7.2h-3V14c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5v6.6H9.1V8.6Z"/></svg>
+              </div>
+              <div>
+                <span>LinkedIn</span>
+                <strong id="linkedin-label">thafath bouaiz</strong>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="icon-blob">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>
+              </div>
+              <div>
+                <span>Localisation</span>
+                <strong>Val-de-Marne (94), Île-de-France</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <form id="contact-form">
+              <label>Nom
+                <input type="text" name="nom" required autocomplete="name" placeholder="Ton nom">
+              </label>
+              <label>E-mail
+                <input type="email" name="email" required autocomplete="email" placeholder="ton@email.fr">
+              </label>
+              <label>Message
+                <textarea name="message" required placeholder="Ton message"></textarea>
+              </label>
+              <button class="btn btn-fill" type="submit" style="justify-content:center;">Envoyer</button>
+              <p class="form-note" id="form-note" role="status"></p>
+            </form>
+          </article>
+        </div>
+        <button class="text-link" type="button" data-target="mentions">Mentions légales</button>
+      </section>
+
+      <section class="section" id="mentions">
+        <p class="page-kicker">Informations</p>
+        <h2 class="page-title">Mentions légales</h2>
+        <div class="card legal">
+          <p>Ce site est un portfolio pédagogique réalisé par <strong style="color:white">Thafath Bouaziz</strong>, étudiant en BTS SIO option SISR, dans le cadre de sa formation.</p>
+          <p style="margin-top:12px;">Responsable de la publication : Thafath Bouaziz.</p>
+          <p>Hébergement : à préciser lors de la mise en ligne.</p>
+          <p>Contact : <span id="legal-email">à renseigner</span>.</p>
+          <p style="margin-top:12px;">Les descriptions présentées sont issues d'environnements de test et de formation. CLOUDIA SERVICES est une entreprise fictive utilisée pour la réalisation Nextcloud.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const email = document.body.dataset.email.trim();
+    const linkedin = document.body.dataset.linkedin.trim();
+
+    const emailLabel = document.getElementById("email-label");
+    const linkedinLabel = document.getElementById("linkedin-label");
+    const legalEmail = document.getElementById("legal-email");
+    const linkMail = document.getElementById("link-mail");
+    const linkIn = document.getElementById("link-linkedin");
+
+    if (email) {
+      emailLabel.innerHTML = '<a href="mailto:' + email + '">' + email + '</a>';
+      legalEmail.textContent = email;
+      linkMail.href = "mailto:" + email;
+    }
+    if (linkedin) {
+      linkedinLabel.innerHTML = '<a href="' + linkedin + '" target="_blank" rel="noopener noreferrer">Profil LinkedIn</a>';
+      linkIn.href = linkedin;
+      linkIn.target = "_blank";
+      linkIn.rel = "noopener noreferrer";
+    }
+
+    const sections = document.querySelectorAll(".section");
+    const navButtons = document.querySelectorAll("[data-target]");
+    const sidebar = document.getElementById("sidebar");
+    const backdrop = document.getElementById("backdrop");
+    const menuBtn = document.getElementById("menu-btn");
+
+    function show(id) {
+      const target = document.getElementById(id) ? id : "accueil";
+      sections.forEach((section) => section.classList.toggle("is-active", section.id === target));
+      document.querySelectorAll(".nav button").forEach((button) => {
+        button.classList.toggle("is-active", button.dataset.target === target);
+      });
+      const main = document.getElementById("main");
+      const previous = main.style.scrollBehavior;
+      main.style.scrollBehavior = "auto";
+      main.scrollTop = 0;
+      main.style.scrollBehavior = previous;
+      if (location.hash !== "#" + target) {
+        history.replaceState(null, "", "#" + target);
+      }
+      closeMenu();
+    }
+
+    function closeMenu() {
+      sidebar.classList.remove("is-open");
+      backdrop.classList.remove("is-open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+
+    navButtons.forEach((button) => {
+      button.addEventListener("click", () => show(button.dataset.target));
+    });
+
+    menuBtn.addEventListener("click", () => {
+      const open = sidebar.classList.toggle("is-open");
+      backdrop.classList.toggle("is-open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    backdrop.addEventListener("click", closeMenu);
+
+    document.querySelectorAll(".more").forEach((button) => {
+      button.addEventListener("click", () => {
+        const card = button.closest(".project");
+        const open = card.classList.toggle("is-open");
+        button.setAttribute("aria-expanded", String(open));
+        button.textContent = open ? "Masquer le détail" : "Voir le détail";
+      });
+    });
+
+    document.getElementById("contact-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const note = document.getElementById("form-note");
+      const data = new FormData(event.currentTarget);
+      if (!email) {
+        note.textContent = "L'adresse de réception n'est pas encore renseignée. Ajoute-la dans index.html, attribut data-email.";
+        return;
+      }
+      const subject = encodeURIComponent("Contact portfolio — " + data.get("nom"));
+      const body = encodeURIComponent(data.get("message") + "\n\n— " + data.get("nom") + " (" + data.get("email") + ")");
+      window.location.href = "mailto:" + email + "?subject=" + subject + "&body=" + body;
+      note.textContent = "Ta messagerie va s'ouvrir pour envoyer le message.";
+    });
+
+    window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+    if (location.hash) show(location.hash.slice(1));
+  </script>
+</body>
+</html>
